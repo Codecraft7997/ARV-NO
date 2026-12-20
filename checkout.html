@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -245,7 +244,6 @@ a{color:inherit;text-decoration:none}
 
  <div class="layout">
 
-  <!-- ORDER SUMMARY -->
   <section class="panel">
    <h2 class="panel-title">ملخص طلبك</h2>
 
@@ -278,7 +276,6 @@ a{color:inherit;text-decoration:none}
    </div>
   </section>
 
-  <!-- CUSTOMER INFORMATION -->
   <section class="panel">
    <h2 class="panel-title">بيانات التوصيل</h2>
 
@@ -541,8 +538,12 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
   const subtotal = product.price * qty;
   total += subtotal;
 
+  // إنشاء رابط مباشر للصورة
+  const imageUrl = new URL(product.image, document.baseURI).href;
+
   orderLines.push(
-   `• ${product.name} | الكمية: ${qty} | ${subtotal} جنيه`
+   `• ${product.name} | الكمية: ${qty} | ${subtotal} جنيه\n` +
+   `رابط الصورة: ${imageUrl}`
   );
  });
 
@@ -563,7 +564,7 @@ ${phone2 ? "رقم بديل: " + phone2 : ""}
 العنوان: ${address}
 
 *تفاصيل الطلب*
-${orderLines.join("\n")}
+${orderLines.join("\n\n")}
 
 ━━━━━━━━━━━━━━
 عدد القطع: ${count}
