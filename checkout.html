@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>ARVENO | Checkout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080807;
+ --surface:#11100e;
+ --surface2:#171510;
+ --gold:#c6a363;
+ --light:#e8d2a5;
+ --white:#f7f4ed;
+ --muted:#aaa194;
+ --line:rgba(198,163,99,.2);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Cairo',sans-serif;
+}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+.header{
+ height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ border-bottom:1px solid var(--line);
+ background:#080807;
+}
+.logo{
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:29px;
+ letter-spacing:5px;
+}
+.back{
+ color:var(--light);
+ font-size:13px;
+ border-bottom:1px solid var(--gold);
+ padding-bottom:4px;
+}
+.container{
+ width:min(1100px,92%);
+ margin:45px auto 80px;
+}
+.heading{text-align:center;margin-bottom:38px}
+.heading .small{
+ color:var(--gold);
+ letter-spacing:5px;
+ font:12px 'Playfair Display',serif;
+}
+.heading h1{
+ font:600 clamp(30px,5vw,43px) 'Playfair Display',serif;
+ margin:12px 0 7px;
+}
+.heading p{color:var(--muted);font-size:13px;margin:0}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1.15fr;
+ gap:25px;
+ align-items:start;
+}
+.panel{
+ background:var(--surface);
+ border:1px solid var(--line);
+ padding:27px;
+}
+.panel-title{
+ color:var(--light);
+ font-size:17px;
+ font-weight:700;
+ margin:0 0 23px;
+ padding-bottom:15px;
+ border-bottom:1px solid var(--line);
+}
+.product{
+ display:flex;
+ gap:15px;
+ align-items:center;
+ padding:13px 0;
+ border-bottom:1px solid rgba(255,255,255,.06);
+}
+.product img{
+ width:75px;
+ height:88px;
+ object-fit:cover;
+ background:#1c1a16;
+ border:1px solid var(--line);
+}
+.product-info{flex:1;min-width:0}
+.product-name{font-size:13px;font-weight:700}
+.product-code{font-size:11px;color:var(--muted);margin-top:4px}
+.product-qty{font-size:12px;color:var(--light);margin-top:5px}
+.product-price{
+ color:var(--gold);
+ font-size:13px;
+ font-weight:700;
+ white-space:nowrap;
+}
+.totals{margin-top:20px}
+.total-line{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:12px 0;
+ color:var(--muted);
+ font-size:13px;
+}
+.total-line.final{
+ border-top:1px solid var(--line);
+ padding-top:17px;
+ margin-top:18px;
+ color:var(--white);
+ font-size:17px;
+ font-weight:700;
+}
+.total-line.final strong{color:var(--gold);font-size:21px}
+.notice{
+ margin-top:20px;
+ padding:14px;
+ background:rgba(198,163,99,.07);
+ border:1px solid var(--line);
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.field{margin-bottom:17px}
+.field.full{grid-column:1/-1}
+.field label{
+ display:block;
+ font-size:12px;
+ color:var(--light);
+ margin-bottom:8px;
+}
+.field input,.field select,.field textarea{
+ width:100%;
+ background:#090908;
+ border:1px solid var(--line);
+ color:var(--white);
+ padding:13px 14px;
+ outline:none;
+ border-radius:0;
+ font-size:13px;
+ transition:.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:var(--gold);
+}
+.field input::placeholder,.field textarea::placeholder{
+ color:#777168;
+}
+.field select option{
+ background:#11100e;
+ color:white;
+}
+.field select:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+.field textarea{
+ resize:vertical;
+ min-height:90px;
+}
+.submit{
+ width:100%;
+ padding:16px;
+ background:var(--gold);
+ color:#080807;
+ border:0;
+ font-weight:800;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.25s;
+ margin-top:8px;
+}
+.submit:hover{background:var(--light)}
+.form-note{
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+ text-align:center;
+ margin-top:13px;
+}
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:25px 0;
+}
+.footer{
+ border-top:1px solid var(--line);
+ padding:25px;
+ text-align:center;
+ color:var(--muted);
+ font:11px 'Playfair Display',serif;
+ letter-spacing:2px;
+}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .container{margin-top:30px}
+ .header{height:72px;padding:0 5%}
+ .logo{font-size:24px}
+}
+@media(max-width:480px){
+ .panel{padding:19px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .product img{width:65px;height:78px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <a class="logo" href="index.html">ARVENO</a>
+ <a class="back" href="cart.html">العودة إلى السلة ←</a>
+</header>
+
+<main class="container">
+
+ <div class="heading">
+  <div class="small">ARVENO FRAGRANCE HOUSE</div>
+  <h1>Complete Your Order</h1>
+  <p>خطوة أخيرة تفصلك عن عطرك المفضل</p>
+ </div>
+
+ <div class="layout">
+
+  <!-- ORDER SUMMARY -->
+  <section class="panel">
+   <h2 class="panel-title">ملخص طلبك</h2>
+
+   <div id="productsList">
+    <div class="empty">جاري تحميل المنتجات...</div>
+   </div>
+
+   <div class="totals">
+    <div class="total-line">
+     <span>عدد المنتجات</span>
+     <span id="itemsCount">0</span>
+    </div>
+
+    <div class="total-line">
+     <span>الشحن</span>
+     <span>يتم الاتفاق عليه عبر واتساب</span>
+    </div>
+
+    <div class="total-line final">
+     <span>الإجمالي</span>
+     <strong id="totalPrice">0 ج.م</strong>
+    </div>
+   </div>
+
+   <div class="notice">
+    <strong style="color:var(--light)">ملاحظات مهمة</strong><br>
+    • تكلفة الشحن يتم تحديدها والاتفاق عليها عبر واتساب.<br>
+    • قيمة العربون وطريقة دفعه يتم الاتفاق عليهما مع فريق ARVENO.<br>
+    • الطلب لا يعتبر مؤكداً إلا بعد التواصل معكم وتأكيد التفاصيل.
+   </div>
+  </section>
+
+  <!-- CUSTOMER INFORMATION -->
+  <section class="panel">
+   <h2 class="panel-title">بيانات التوصيل</h2>
+
+   <form id="checkoutForm">
+
+    <div class="form-grid">
+
+     <div class="field full">
+      <label for="customerName">الاسم بالكامل *</label>
+      <input id="customerName" type="text" placeholder="اكتب اسمك بالكامل" required>
+     </div>
+
+     <div class="field">
+      <label for="phone">رقم الهاتف *</label>
+      <input id="phone" type="tel" placeholder="01xxxxxxxxx" required>
+     </div>
+
+     <div class="field">
+      <label for="phone2">رقم بديل</label>
+      <input id="phone2" type="tel" placeholder="اختياري">
+     </div>
+
+     <div class="field full">
+      <label for="governorate">المحافظة *</label>
+      <select id="governorate" required>
+       <option value="">اختر المحافظة</option>
+       <option>القاهرة</option>
+       <option>الجيزة</option>
+       <option>الإسكندرية</option>
+       <option>الدقهلية</option>
+       <option>الشرقية</option>
+       <option>الغربية</option>
+       <option>المنوفية</option>
+       <option>القليوبية</option>
+       <option>كفر الشيخ</option>
+       <option>دمياط</option>
+       <option>البحيرة</option>
+       <option>بورسعيد</option>
+       <option>الإسماعيلية</option>
+       <option>السويس</option>
+       <option>شمال سيناء</option>
+       <option>جنوب سيناء</option>
+       <option>بني سويف</option>
+       <option>الفيوم</option>
+       <option>المنيا</option>
+       <option>أسيوط</option>
+       <option>سوهاج</option>
+       <option>قنا</option>
+       <option>الأقصر</option>
+       <option>أسوان</option>
+       <option>البحر الأحمر</option>
+       <option>الوادي الجديد</option>
+       <option>مطروح</option>
+      </select>
+     </div>
+
+     <div class="field full">
+      <label for="city">المركز / المدينة *</label>
+      <select id="city" required disabled>
+       <option value="">اختر المحافظة أولاً</option>
+      </select>
+     </div>
+
+     <div class="field full">
+      <label for="address">العنوان بالتفصيل *</label>
+      <textarea id="address" placeholder="اسم الشارع، رقم العمارة، الدور، علامة مميزة..." required></textarea>
+     </div>
+
+     <div class="field full">
+      <label for="notes">ملاحظات إضافية</label>
+      <textarea id="notes" placeholder="أي تفاصيل إضافية تحب توضحها (اختياري)"></textarea>
+     </div>
+
+    </div>
+
+    <button class="submit" type="submit">
+     CONFIRM ORDER VIA WHATSAPP
+    </button>
+
+    <div class="form-note">
+     بالضغط على تأكيد الطلب سيتم فتح واتساب لإرسال تفاصيل طلبك.<br>
+     سيتم التواصل معك لتأكيد الطلب والاتفاق على العربون والشحن.
+    </div>
+
+   </form>
+  </section>
+
+ </div>
+</main>
+
+<footer class="footer">
+ ARVENO — FRAGRANCE HOUSE
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "201011943062";
+const CART_KEY = "arveno_cart_v2";
+
+const catalog = [
+ {id:"p1",name:"PERFUME 01",price:299,image:"1.jpg"},
+ {id:"p2",name:"PERFUME 02",price:299,image:"2.jpg"},
+ {id:"p3",name:"PERFUME 03",price:299,image:"3.jpg"},
+ {id:"p4",name:"PERFUME 04",price:299,image:"4.jpg"},
+
+ {id:"b1",name:"BODY SPLASH 01",price:179,image:"a1.jpg"},
+ {id:"b2",name:"BODY SPLASH 02",price:179,image:"a2.jpg"},
+ {id:"b3",name:"BODY SPLASH 03",price:179,image:"a3.jpg"},
+ {id:"b4",name:"BODY SPLASH 04",price:179,image:"a4.jpg"}
+];
+
+/* المحافظات والمراكز والمدن */
+const citiesByGovernorate = {
+ "القاهرة":["مدينة نصر","مصر الجديدة","المعادي","حلوان","التجمع الخامس","الشروق","بدر","العبور","عين شمس","المطرية","المرج","شبرا","وسط البلد","الزيتون","حدائق القبة"],
+ "الجيزة":["الجيزة","6 أكتوبر","الشيخ زايد","الهرم","فيصل","الدقي","العجوزة","إمبابة","البدرشين","الحوامدية","أوسيم","كرداسة","أبو النمرس","منشأة القناطر","الصف","أطفيح"],
+ "الإسكندرية":["وسط الإسكندرية","المنتزه","شرق الإسكندرية","العجمي","العامرية","برج العرب"],
+ "الدقهلية":["المنصورة","طلخا","ميت غمر","أجا","السنبلاوين","دكرنس","منية النصر","شربين","بلقاس","المطرية","المنزلة","الجمالية","تمي الأمديد","بني عبيد","ميت سلسيل","نبروه","الكردي","جمصة","محلة دمنة"],
+ "الشرقية":["الزقازيق","العاشر من رمضان","بلبيس","منيا القمح","أبو كبير","فاقوس","الحسينية","ديرب نجم","ههيا","الإبراهيمية","أبو حماد","كفر صقر","أولاد صقر","مشتول السوق","القرين","الصالحية الجديدة"],
+ "الغربية":["طنطا","المحلة الكبرى","كفر الزيات","زفتى","السنطة","بسيون","قطور","سمنود"],
+ "المنوفية":["شبين الكوم","منوف","أشمون","الباجور","قويسنا","تلا","بركة السبع","الشهداء","سرس الليان","السادات"],
+ "القليوبية":["بنها","شبرا الخيمة","قليوب","القناطر الخيرية","الخانكة","كفر شكر","طوخ","قها","شبين القناطر","العبور","الخصوص"],
+ "كفر الشيخ":["كفر الشيخ","دسوق","فوه","مطوبس","بلطيم","الحامول","بيلا","سيدي سالم","قلين","الرياض","برج البرلس"],
+ "دمياط":["دمياط","دمياط الجديدة","فارسكور","الزرقا","كفر سعد","كفر البطيخ","رأس البر","عزبة البرج"],
+ "البحيرة":["دمنهور","كفر الدوار","رشيد","إدكو","أبو حمص","أبو المطامير","الدلنجات","حوش عيسى","شبراخيت","إيتاي البارود","كوم حمادة","بدر","وادي النطرون","النوبارية"],
+ "بورسعيد":["حي الشرق","حي العرب","حي المناخ","حي الضواحي","حي الزهور","حي الجنوب","بورفؤاد"],
+ "الإسماعيلية":["الإسماعيلية","فايد","القنطرة شرق","القنطرة غرب","التل الكبير","أبو صوير","القصاصين"],
+ "السويس":["حي السويس","حي الأربعين","حي عتاقة","حي فيصل","حي الجناين"],
+ "شمال سيناء":["العريش","بئر العبد","الشيخ زويد","رفح","الحسنة","نخل"],
+ "جنوب سيناء":["الطور","شرم الشيخ","دهب","نويبع","طابا","سانت كاترين","أبو رديس","أبو زنيمة","رأس سدر"],
+ "بني سويف":["بني سويف","الواسطى","ناصر","إهناسيا","ببا","سمسطا","الفشن"],
+ "الفيوم":["الفيوم","سنورس","إطسا","طامية","أبشواي","يوسف الصديق"],
+ "المنيا":["المنيا","مغاغة","بني مزار","مطاي","سمالوط","أبو قرقاص","ملوي","دير مواس","العدوة"],
+ "أسيوط":["أسيوط","ديروط","القوصية","منفلوط","أبنوب","أبو تيج","الغنايم","ساحل سليم","البداري","صدفا"],
+ "سوهاج":["سوهاج","أخميم","جرجا","البلينا","المراغة","طهطا","طما","المنشأة","ساقلتة","دار السلام"],
+ "قنا":["قنا","نجع حمادي","دشنا","قفط","قوص","أبو تشت","فرشوط","نقادة"],
+ "الأقصر":["الأقصر","القرنة","إسنا","أرمنت","الطود","البياضية","الزينية"],
+ "أسوان":["أسوان","كوم أمبو","إدفو","دراو","نصر النوبة","أبو سمبل"],
+ "البحر الأحمر":["الغردقة","رأس غارب","سفاجا","القصير","مرسى علم","الشلاتين","حلايب"],
+ "الوادي الجديد":["الخارجة","الداخلة","الفرافرة","باريس","بلاط"],
+ "مطروح":["مرسى مطروح","الحمام","العلمين","الضبعة","النجيلة","سيدي براني","السلوم","سيوة"]
+};
+
+let cart = [];
+
+function loadCart(){
+ try{
+  cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+  if(!Array.isArray(cart)) cart = [];
+ }catch(e){
+  cart = [];
+ }
+}
+
+function renderOrder(){
+ const list = document.getElementById("productsList");
+
+ if(!cart.length){
+  list.innerHTML = '<div class="empty">السلة فارغة حالياً.</div>';
+  document.getElementById("itemsCount").textContent = "0";
+  document.getElementById("totalPrice").textContent = "0 ج.م";
+  return;
+ }
+
+ let total = 0;
+ let count = 0;
+
+ list.innerHTML = cart.map(item=>{
+  const product = catalog.find(p=>p.id === item.id);
+  if(!product) return "";
+
+  const qty = Math.max(1,Number(item.quantity)||1);
+  const subtotal = product.price * qty;
+
+  total += subtotal;
+  count += qty;
+
+  return `
+   <div class="product">
+    <img src="${product.image}" alt="${product.name}"
+     onerror="this.style.display='none'">
+    <div class="product-info">
+     <div class="product-name">${product.name}</div>
+     <div class="product-code">ARVENO COLLECTION</div>
+     <div class="product-qty">الكمية: ${qty}</div>
+    </div>
+    <div class="product-price">${subtotal.toLocaleString("en-US")} ج.م</div>
+   </div>
+  `;
+ }).join("");
+
+ document.getElementById("itemsCount").textContent = count;
+ document.getElementById("totalPrice").textContent =
+  total.toLocaleString("en-US") + " ج.م";
+}
+
+/* تغيير المدن حسب المحافظة */
+const governorateSelect = document.getElementById("governorate");
+const citySelect = document.getElementById("city");
+
+governorateSelect.addEventListener("change",function(){
+ const governorate = this.value;
+ const cities = citiesByGovernorate[governorate] || [];
+
+ citySelect.innerHTML = '<option value="">اختر المركز / المدينة</option>';
+
+ cities.forEach(city=>{
+  const option = document.createElement("option");
+  option.value = city;
+  option.textContent = city;
+  citySelect.appendChild(option);
+ });
+
+ citySelect.disabled = cities.length === 0;
+});
+
+/* إرسال الطلب على واتساب */
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ loadCart();
+
+ if(!cart.length){
+  alert("السلة فارغة. أضف منتجات أولاً.");
+  window.location.href = "cart.html";
+  return;
+ }
+
+ if(localStorage.getItem("arveno_terms_accepted") !== "yes"){
+  alert("من فضلك وافق على شروط الطلب أولاً.");
+  window.location.href = "instructions.html";
+  return;
+ }
+
+ const name = document.getElementById("customerName").value.trim();
+ const phone = document.getElementById("phone").value.trim();
+ const phone2 = document.getElementById("phone2").value.trim();
+ const governorate = governorateSelect.value;
+ const city = citySelect.value;
+ const address = document.getElementById("address").value.trim();
+ const notes = document.getElementById("notes").value.trim();
+
+ if(!name || !phone || !governorate || !city || !address){
+  alert("من فضلك أكمل البيانات المطلوبة.");
+  return;
+ }
+
+ const phonePattern = /^[0-9+\s()-]{8,20}$/;
+ if(!phonePattern.test(phone)){
+  alert("من فضلك اكتب رقم هاتف صحيح.");
+  return;
+ }
+
+ let total = 0;
+ let orderLines = [];
+
+ cart.forEach(item=>{
+  const product = catalog.find(p=>p.id === item.id);
+  if(!product) return;
+
+  const qty = Math.max(1,Number(item.quantity)||1);
+  const subtotal = product.price * qty;
+  total += subtotal;
+
+  orderLines.push(
+   `• ${product.name} | الكمية: ${qty} | ${subtotal} جنيه`
+  );
+ });
+
+ const count = cart.reduce(
+  (sum,item)=>sum+(Math.max(1,Number(item.quantity)||1)),0
+ );
+
+ const message = `
+*طلب جديد من ARVENO*
+━━━━━━━━━━━━━━
+
+*بيانات العميل*
+الاسم: ${name}
+رقم الهاتف: ${phone}
+${phone2 ? "رقم بديل: " + phone2 : ""}
+المحافظة: ${governorate}
+المركز / المدينة: ${city}
+العنوان: ${address}
+
+*تفاصيل الطلب*
+${orderLines.join("\n")}
+
+━━━━━━━━━━━━━━
+عدد القطع: ${count}
+إجمالي المنتجات: ${total} جنيه
+
+الشحن: يتم الاتفاق عليه عبر واتساب.
+العربون: يتم الاتفاق على قيمته وطريقة دفعه عبر واتساب.
+${notes ? "\nملاحظات العميل: " + notes : ""}
+
+برجاء تأكيد الطلب والتواصل معي لاستكمال التفاصيل.
+
+*ARVENO FRAGRANCE HOUSE*
+`.trim();
+
+ const url = "https://wa.me/" + WHATSAPP_NUMBER +
+  "?text=" + encodeURIComponent(message);
+
+ window.open(url,"_blank");
+});
+
+loadCart();
+renderOrder();
+</script>
+
+</body>
+</html>

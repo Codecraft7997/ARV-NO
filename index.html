@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>ARVENO | Fragrance House</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080807;
+ --surface:#11100e;
+ --gold:#c6a363;
+ --light:#e8d2a5;
+ --white:#f7f4ed;
+ --muted:#aaa194;
+ --line:rgba(198,163,99,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:'Cairo',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--gold);color:#080807}
+
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* INTRO */
+.intro{
+ position:fixed;inset:0;z-index:99999;background:#050505;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ transition:opacity .7s ease,visibility .7s ease;
+}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-logo{
+ display:flex;direction:ltr;font-family:'Playfair Display',serif;
+ font-size:clamp(55px,12vw,110px);letter-spacing:9px;color:var(--gold);
+}
+.intro-logo span{display:inline-block;animation:fall 1s cubic-bezier(.2,.8,.3,1) both}
+.intro-logo span:nth-child(1){animation-delay:.1s}
+.intro-logo span:nth-child(2){animation-delay:.25s}
+.intro-logo span:nth-child(3){animation-delay:.4s}
+.intro-logo span:nth-child(4){animation-delay:.55s}
+.intro-logo span:nth-child(5){animation-delay:.7s}
+.intro-logo span:nth-child(6){animation-delay:.85s}
+@keyframes fall{
+ 0%{opacity:0;transform:translateY(-120vh) rotate(-20deg)}
+ 65%{opacity:1;transform:translateY(12px) rotate(5deg)}
+ 85%{transform:translateY(-5px) rotate(-2deg)}
+ 100%{opacity:1;transform:translateY(0) rotate(0)}
+}
+.intro-line{height:1px;width:0;background:var(--gold);animation:line 1s 1.2s forwards}
+@keyframes line{to{width:180px}}
+.intro-caption{color:#aaa;font-size:10px;letter-spacing:5px;margin-top:20px;opacity:0;animation:caption .7s 1.4s forwards}
+@keyframes caption{to{opacity:1}}
+
+/* HEADER */
+header{
+ position:fixed;top:0;right:0;width:100%;height:82px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;z-index:100;
+ background:rgba(8,8,7,.9);backdrop-filter:blur(16px);
+ border-bottom:1px solid rgba(255,255,255,.05);
+}
+.logo img{
+ width:120px;height:65px;object-fit:contain;
+ transform:translateY(-8px);
+}
+.nav{display:flex;gap:30px;font-size:12px;color:#d0c8bc}
+.nav a{transition:.3s}
+.nav a:hover{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:18px}
+.bag-btn{
+ background:none;border:0;color:white;font-family:'Playfair Display',serif;
+ font-size:12px;letter-spacing:2px;display:flex;align-items:center;gap:9px;
+}
+.bag-icon{
+ width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.5;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.bag-count{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
+
+/* HERO */
+.hero{
+ min-height:760px;height:100vh;max-height:980px;display:flex;align-items:center;
+ position:relative;
+ background:linear-gradient(90deg,rgba(8,8,7,.96),rgba(8,8,7,.55),rgba(8,8,7,.18)),url('hero.jpg') center/cover;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#080807 0%,transparent 25%,transparent 80%,rgba(0,0,0,.3));
+}
+.hero-content{padding:120px 10% 50px;position:relative;z-index:2}
+
+/* LOGO BESIDE ARVENO */
+.hero-brand{
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ gap:22px;
+ direction:ltr;
+ flex-wrap:nowrap;
+}
+.hero-brand-logo{
+ width:clamp(75px,12vw,145px);
+ height:clamp(75px,12vw,145px);
+ object-fit:contain;
+ flex-shrink:0;
+ border:0;
+ outline:0;
+ background:transparent;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(65px,12vw,145px);
+ font-weight:400;
+ letter-spacing:8px;
+ direction:ltr;
+ white-space:nowrap;
+}
+.hero h1 span{color:var(--gold)}
+.eyebrow{color:var(--gold);font-family:'Playfair Display',serif;letter-spacing:5px;font-size:12px;margin-bottom:25px;direction:ltr}
+.hero-ar{margin-top:20px;font-size:18px;color:#e2d9ca}
+.hero-desc{margin-top:12px;font-size:13px;color:#aaa49a;line-height:2.2;max-width:430px}
+.hero-bottom{position:absolute;bottom:35px;left:8%;color:#aaa;font-size:9px;letter-spacing:3px;direction:ltr;z-index:2}
+.hero-side{position:absolute;right:7%;bottom:35px;color:var(--gold);font-family:'Playfair Display',serif;font-size:10px;letter-spacing:3px;direction:ltr;z-index:2}
+
+/* COLLECTION */
+.collection-area{padding:80px 8%}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading small{color:var(--gold);font-family:'Playfair Display',serif;font-size:11px;letter-spacing:5px;direction:ltr;display:block}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,48px);font-weight:400;margin-top:15px}
+.section-heading p{color:var(--muted);font-size:12px;margin-top:12px;line-height:2}
+.collection-filter{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.collection-filter button{
+ background:transparent;border:0;border-bottom:1px solid transparent;color:var(--gold);
+ padding:12px 22px;font-family:'Playfair Display',serif;font-size:11px;letter-spacing:2px;direction:ltr;transition:.3s;
+}
+.collection-filter button:hover,.collection-filter button.active{color:var(--light);border-bottom:1px solid var(--gold)}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 25px}
+.product{cursor:pointer;min-width:0;transition:transform .4s}
+.product:hover{transform:translateY(-7px)}
+.product-image{
+ aspect-ratio:4/5;
+ overflow:hidden;
+ background:transparent;
+ position:relative;
+ border:0;
+ outline:0;
+}
+.product-image img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .8s;
+ border:0;
+ outline:0;
+}
+.product:hover .product-image img{transform:scale(1.055)}
+.product-info{text-align:center;padding:19px 5px}
+.product-info h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:400;letter-spacing:.5px}
+.product-info p{color:var(--muted);font-size:10px;margin-top:8px;letter-spacing:2px}
+.prices{display:flex;justify-content:center;gap:12px;align-items:center;direction:ltr;margin-top:13px}
+.old-price{color:#777;text-decoration:line-through;font-size:12px}
+.current-price{color:var(--light);font-family:'Playfair Display',serif;font-size:17px}
+.view{display:inline-block;margin-top:15px;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:5px;font-size:10px;letter-spacing:2px;direction:ltr}
+
+/* BANNER */
+.banner{
+ min-height:420px;margin:35px 8% 90px;display:flex;align-items:center;justify-content:center;
+ text-align:center;position:relative;
+ background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.7)),url('banner.jpg') center/cover;
+}
+.banner h2{font-family:'Playfair Display',serif;font-size:clamp(40px,7vw,75px);font-weight:400;letter-spacing:5px;direction:ltr}
+.banner p{color:#ddd;font-size:12px;margin-top:18px;letter-spacing:1px}
+
+/* ABOUT */
+.about-section{padding:85px 9% 100px;border-top:1px solid rgba(255,255,255,.05);text-align:center}
+.about-container{max-width:900px;margin:auto}
+.about-main-title{font-family:'Playfair Display',serif;font-size:clamp(35px,6vw,65px);line-height:1.2;letter-spacing:2px;font-weight:400;color:var(--light);direction:ltr;margin-bottom:48px}
+.about-section h3{color:var(--light);font-size:23px;font-weight:700;margin:35px 0 22px}
+.about-section h4{color:var(--light);font-size:20px;font-weight:700;margin:45px 0 22px}
+.about-subtitle{color:var(--muted);font-size:17px;margin-bottom:30px}
+.about-section p{color:#b7ad9e;font-size:14px;line-height:2.5;margin:0 auto 22px}
+.about-list{list-style:none;text-align:right;max-width:760px;margin:20px auto 35px}
+.about-list li{color:#b7ad9e;font-size:14px;line-height:2.4;margin-bottom:13px;position:relative;padding-right:23px}
+.about-list li:before{content:"•";position:absolute;right:0;color:var(--gold);font-size:20px}
+.about-list strong{color:#e3d3b8}
+.about-signature{margin-top:35px!important;font-family:'Playfair Display',serif;direction:ltr;letter-spacing:1px;font-size:15px!important;color:#c6b99f!important}
+
+/* VALUES */
+.values{padding:55px 8% 90px;display:grid;grid-template-columns:repeat(3,1fr);gap:35px;max-width:1250px;margin:auto}
+.value{text-align:center;padding:20px 15px}
+.value-number{color:var(--gold);font-family:'Playfair Display',serif;font-size:35px;direction:ltr}
+.value h3{font-size:15px;font-weight:500;margin:15px 0;letter-spacing:2px;font-family:'Playfair Display',serif}
+.value p{font-size:11px;color:var(--muted);line-height:2.3;max-width:280px;margin:auto}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:65px 8% 25px;text-align:center;background:#060605}
+.footer-logo img{width:130px;height:70px;object-fit:contain;margin:auto}
+footer p{color:var(--muted);font-size:11px;margin-top:12px}
+.footer-links{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin:30px 0;font-size:11px;color:#ccc}
+.footer-links a{transition:.3s}
+.footer-links a:hover{color:var(--gold)}
+.social-icons{display:flex;justify-content:center;align-items:center;gap:18px;margin:30px 0}
+.social-icons a{width:48px;height:48px;color:var(--gold);display:flex;align-items:center;justify-content:center;transition:.3s}
+.social-icons a:hover{color:var(--light);transform:translateY(-4px)}
+.social-icons svg{width:22px;height:22px}
+.developer{margin-top:25px!important;color:#777!important;font-size:11px!important;direction:ltr}
+.developer span{color:var(--gold)}
+.copyright{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;margin-top:30px;font-size:10px;color:#777}
+
+/* WHATSAPP */
+.whatsapp{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:#20a45b;display:flex;align-items:center;justify-content:center;z-index:150;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:.3s}
+.whatsapp:hover{transform:scale(1.08)}
+.whatsapp img{width:100%;height:100%;object-fit:contain}
+
+/* DRAWERS */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.78);opacity:0;visibility:hidden;transition:.3s}
+.overlay.active{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;width:min(440px,92%);background:#11100e;padding:25px;overflow-y:auto;z-index:201;transition:transform .35s;border-left:1px solid var(--line)}
+.product-drawer{right:0;transform:translateX(105%)}
+.cart-drawer{left:0;transform:translateX(-105%)}
+.drawer.active{transform:translateX(0)}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:20px;margin-bottom:25px}
+.drawer-header h2{font-family:'Playfair Display',serif;font-weight:400;letter-spacing:2px;font-size:18px}
+.close{background:none;border:0;color:white;font-size:27px}
+.detail-image{
+ width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:22px;
+ border:0;outline:0;background:transparent;
+}
+.detail-title{font-size:22px;font-weight:500}
+.detail-description{color:var(--muted);font-size:13px;line-height:2.3;margin:12px 0}
+.detail-price{display:flex;gap:15px;direction:ltr;margin:20px 0}
+.add-btn,.checkout-btn{width:100%;padding:16px;background:var(--gold);border:0;color:#080807;font-weight:700;font-size:11px;letter-spacing:1px;transition:.3s}
+.add-btn:hover,.checkout-btn:hover{background:var(--light)}
+
+/* SIZE SELECTOR */
+.size-title{
+ color:var(--light);
+ font-size:13px;
+ margin:22px 0 13px;
+ text-align:right;
+}
+.size-options{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:8px;
+ direction:ltr;
+ margin-bottom:20px;
+}
+.size-option{
+ min-width:0;
+ height:48px;
+ background:transparent;
+ border:1px solid rgba(198,163,99,.25);
+ color:#c9c0b1;
+ font-family:'Playfair Display',serif;
+ font-size:12px;
+ transition:.25s;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:2px;
+}
+.size-option small{
+ font-family:'Cairo',sans-serif;
+ font-size:8px;
+ color:#938979;
+}
+.size-option:hover{
+ border-color:var(--gold);
+ color:var(--light);
+}
+.size-option.active{
+ background:var(--gold);
+ border-color:var(--gold);
+ color:#080807;
+}
+.size-option.active small{color:#080807}
+
+/* CART */
+.cart-items{display:flex;flex-direction:column;gap:20px}
+.cart-item{display:flex;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.cart-item img{width:75px;height:90px;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:13px;font-weight:500;margin-bottom:8px}
+.cart-item-info p{color:var(--light);font-size:13px}
+.cart-item-info .cart-size{font-size:11px;color:var(--muted);margin-top:5px}
+.quantity{display:flex;align-items:center;gap:12px;margin-top:10px}
+.quantity button{width:25px;height:25px;background:none;border:1px solid #555;color:white}
+.remove-btn{background:none;border:0;color:#aaa;font-size:22px}
+.empty-cart{text-align:center;color:var(--muted);padding:50px 10px;font-size:13px}
+.cart-total{display:flex;justify-content:space-between;padding:25px 0;border-top:1px solid var(--line);margin-top:20px}
+.cart-total strong{color:var(--light)}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ header{height:70px;padding:0 5%}
+ .logo img{width:100px;height:55px;transform:translateY(-6px)}
+ .nav{display:none;position:absolute;top:70px;right:0;width:100%;background:#11100e;padding:25px;flex-direction:column;text-align:center;border-bottom:1px solid var(--line)}
+ .nav.open{display:flex}
+ .menu{display:block}
+ .hero{height:720px;min-height:650px}
+ .hero-content{padding-right:7%;padding-left:7%}
+ .hero-brand{gap:10px}
+ .hero-brand-logo{width:65px;height:65px}
+ .hero h1{font-size:clamp(43px,11vw,65px);letter-spacing:2px}
+ .eyebrow{font-size:10px;letter-spacing:3px}
+ .hero-ar{font-size:15px}
+ .hero-desc{font-size:11px}
+ .hero-bottom{font-size:8px;left:5%}
+ .hero-side{font-size:8px;right:5%}
+ .collection-area{padding:65px 5% 60px}
+ .products{gap:30px 12px}
+ .product-info h3{font-size:15px}
+ .product-info p{font-size:9px}
+ .current-price{font-size:15px}
+ .old-price{font-size:10px}
+ .collection-filter{gap:8px}
+ .collection-filter button{padding:10px 17px;font-size:10px}
+ .banner{margin:20px 5% 60px;min-height:280px}
+ .about-section{padding:65px 7% 75px}
+ .about-main-title{font-size:36px;margin-bottom:35px}
+ .about-section h3{font-size:21px;margin:30px 0 18px}
+ .about-section h4{font-size:19px;margin:35px 0 18px}
+ .about-subtitle{font-size:14px}
+ .about-section p,.about-list li{font-size:12px;line-height:2.4}
+ .values{grid-template-columns:1fr;padding:35px 7% 70px;gap:15px}
+ .value{padding:20px 10px}
+ footer{padding:50px 6% 25px}
+ .footer-links{gap:17px}
+ .whatsapp{width:52px;height:52px;bottom:15px;right:15px}
+ .drawer{padding:20px}
+ .size-options{gap:5px}
+ .size-option{height:45px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+ .intro-logo span{opacity:1;transform:none}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+ <div class="intro-logo">
+  <span>A</span><span>R</span><span>V</span><span>E</span><span>N</span><span>O</span>
+ </div>
+ <div class="intro-line"></div>
+ <div class="intro-caption">THE ART OF YOUR PRESENCE</div>
+</div>
+
+<header>
+ <a class="logo" href="#home"><img src="logo.png" alt="ARVENO"></a>
+ <nav class="nav" id="nav">
+  <a href="#home">الرئيسية</a>
+  <a href="#collections" onclick="selectCategory('perfume')">PERFUMES</a>
+  <a href="#collections" onclick="selectCategory('body')">BODY SPLASH</a>
+  <a href="#about">عن ARVENO</a>
+ </nav>
+ <div class="header-actions">
+  <button class="bag-btn" onclick="openCart()" aria-label="Open shopping bag">
+   <svg class="bag-icon" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+   MY BAG <span class="bag-count" id="bagCount">0</span>
+  </button>
+  <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">THE ART OF YOUR PRESENCE</div>
+
+  <div class="hero-brand">
+   <img class="hero-brand-logo" src="logo.png" alt="ARVENO Logo">
+   <h1>AR<span>V</span>ENO</h1>
+  </div>
+
+  <div class="hero-ar">بصمتك الخاصة.</div>
+  <p class="hero-desc">هناك عطورٌ لا تمرّ عابرة، بل تترك في الذاكرة حكايةً لا تُنسى..</p>
+ </div>
+ <div class="hero-bottom">A NEW SENSE OF LUXURY — ARVENO</div>
+ <div class="hero-side">EST. 2026</div>
+</section>
+
+<section class="collection-area" id="collections">
+ <div class="section-heading">
+  <small>THE COLLECTION</small>
+  <h2>Discover Your Scent</h2>
+  <p>«ف كل رشة عطر، حكايةٌ من الأناقة لا تُروى بالكلمات»</p>
+ </div>
+ <div class="collection-filter">
+  <button class="active" onclick="filterCollection('all',this)">ALL</button>
+  <button onclick="filterCollection('perfume',this)">PERFUME</button>
+  <button onclick="filterCollection('body',this)">BODY SPLASH</button>
+ </div>
+ <div class="products" id="allProducts"></div>
+</section>
+
+<section class="banner" id="collectionBanner">
+ <div>
+  <h2>YOUR SCENT.<br>YOUR STORY.</h2>
+  <p>Every fragrance tells something about you.</p>
+ </div>
+</section>
+
+<section class="about-section" id="about">
+ <div class="about-container">
+  <h1 class="about-main-title">MORE THAN A<br>FRAGRANCE HOUSE</h1>
+  <h3>عن ARVENO</h3>
+  <div class="about-subtitle">عالم العطور والروائح في مكان واحد</div>
+  <p>في ARVENO بنؤمن إن العطر مش مجرد رائحة، لكنه جزء من شخصيتك وتفصيلة بتعبّر عن ذوقك وبتسيب انطباع مميز في كل مكان.</p>
+  <p>عشان كده عملنا ARVENO ليكون وجهتك لاكتشاف مجموعة متنوعة من العطور والـ Body Splash، في تجربة تجمع بين الأناقة وسهولة الاختيار.</p>
+  <p>هدفنا إننا نقربلك عالم الروائح ونساعدك تكتشف اختيارات مختلفة تناسب ذوقك وشخصيتك ومناسباتك، سواء كنت بتدور على رائحة تعبّر عن حضورك، أو اختيار هادئ يناسب يومك.</p>
+  <h3>رؤيتنا</h3>
+  <p>مش بنقدم مجرد منتجات، إحنا بنسعى لتقديم تجربة تسوق مختلفة، تبدأ من لحظة دخولك الموقع واكتشافك للمجموعات، لحد اختيار عطرك المفضل وإتمام طلبك بكل سهولة.</p>
+  <h4>ليه تختار ARVENO؟</h4>
+  <ul class="about-list">
+   <li><strong>تنوع الاختيارات:</strong> اكتشف مجموعة من العطور والروائح المختلفة.</li>
+   <li><strong>للجميع:</strong> اختيارات متنوعة تناسب مختلف الأذواق.</li>
+   <li><strong>تجربة تسوق سهلة:</strong> تصفح المنتجات واختار عطرك من أي مكان.</li>
+   <li><strong>تفاصيل واضحة:</strong> تعرف على المنتجات وأسعارها قبل اتخاذ قرار الشراء.</li>
+   <li><strong>اهتمام بالتفاصيل:</strong> نهتم بتقديم تجربة تسوق بسيطة وأنيقة.</li>
+  </ul>
+  <h4>ARVENO... لأن لكل شخص بصمة مختلفة</h4>
+  <p>اختيار عطرك هو اختيار لتفصيلة من تفاصيلك. اكتشف مجموعتنا، واستمتع برحلة البحث عن الرائحة اللي تعبّر عنك.</p>
+  <p class="about-signature">ARVENO — Your Scent, Your Identity.</p>
+ </div>
+</section>
+
+<section class="values">
+ <div class="value">
+  <div class="value-number">01</div>
+  <h3>YOUR STYLE</h3>
+  <p>اختيارات متنوعة تتيح لك اكتشاف الرائحة الأقرب لذوقك وشخصيتك.</p>
+ </div>
+ <div class="value">
+  <div class="value-number">02</div>
+  <h3>THE DETAILS</h3>
+  <p>نهتم بتفاصيل تجربة التسوق، من عرض المنتجات إلى سهولة الوصول لاختيارك.</p>
+ </div>
+ <div class="value">
+  <div class="value-number">03</div>
+  <h3>YOUR EXPERIENCE</h3>
+  <p>تجربة واضحة وبسيطة تساعدك على استكشاف مجموعتنا واختيار ما يناسبك.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-logo"><img src="logo.png" alt="ARVENO"></div>
+ <p>THE ART OF YOUR PRESENCE</p>
+ <div class="footer-links">
+  <a href="#home">HOME</a>
+  <a href="#collections" onclick="selectCategory('perfume')">PERFUMES</a>
+  <a href="#collections" onclick="selectCategory('body')">BODY SPLASH</a>
+  <a href="#about">ABOUT</a>
+ </div>
+ <div class="social-icons">
+  <a href="https://www.tiktok.com/@ar_ve_no" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.2a6.7 6.7 0 0 1-4.1-1.4v8.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.1a3 3 0 1 0 2 2.9V2.5h3a6.6 6.6 0 0 0 4 4v.7z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/ar_ve_no/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+  </a>
+ </div>
+ <p class="developer">DEVELOPED BY <span>01097172877</span></p>
+ <div class="copyright">© 2026 ARVENO — ALL RIGHTS RESERVED</div>
+</footer>
+
+<a class="whatsapp" id="whatsappLink" href="#" aria-label="WhatsApp"><img src="logo.png" alt="WhatsApp"></a>
+
+<div class="overlay" id="overlay" onclick="closeDrawers()"></div>
+
+<div class="drawer product-drawer" id="productDrawer">
+ <div class="drawer-header">
+  <h2>PRODUCT DETAILS</h2>
+  <button class="close" onclick="closeDrawers()">×</button>
+ </div>
+ <div id="productDetails"></div>
+</div>
+
+<div class="drawer cart-drawer" id="cartDrawer">
+ <div class="drawer-header">
+  <h2>MY BAG</h2>
+  <button class="close" onclick="closeDrawers()">×</button>
+ </div>
+ <div id="cartItems"></div>
+ <div id="cartSummary"></div>
+</div>
+
+<script>
+/* SETTINGS */
+const WHATSAPP_NUMBER = "201011943062";
+
+/* AVAILABLE SIZES */
+const SIZES = [50,100,150,200,250];
+
+/* PRODUCTS
+   السعر المكتوب هنا هو سعر حجم 50 ML
+*/
+const perfumes = [
+ {id:"p1",name:"VELOR",desc:"FOR MEN",price:299,oldPrice:350,image:"1.jpg"},
+ {id:"p2",name:"AUREX",desc:"FOR MEN",price:299,oldPrice:350,image:"2.jpg"},
+ {id:"p3",name:"ELORA",desc:"FOR WOMEN",price:299,oldPrice:350,image:"3.jpg"},
+ {id:"p4",name:"AMORA",desc:"FOR WOMEN",price:299,oldPrice:350,image:"4.jpg"}
+];
+
+const bodySplashes = [
+ {id:"b1",name:"ELORA",desc:"FOR HER",price:179,oldPrice:200,image:"a1.jpg"},
+ {id:"b2",name:"AUREX",desc:"FOR MEN",price:179,oldPrice:200,image:"a2.jpg"},
+ {id:"b3",name:"AMORA",desc:"FOR HER",price:179,oldPrice:200,image:"a3.jpg"},
+ {id:"b4",name:"VELOR",desc:"FOR MEN",price:179,oldPrice:200,image:"a4.jpg"}
+];
+
+/* PRICE CALCULATION */
+function getSizePrice(product,size){
+ return product.price*(size/50);
+}
+
+function getSizeOldPrice(product,size){
+ return product.oldPrice*(size/50);
+}
+
+/* STORAGE */
+let cart=[];
+try{
+ cart=JSON.parse(localStorage.getItem("arveno_cart_v2"))||[];
+ if(!Array.isArray(cart))cart=[];
+}catch(e){cart=[]}
+
+function saveCart(){
+ try{
+  localStorage.setItem("arveno_cart_v2",JSON.stringify(cart));
+ }catch(e){}
+}
+
+/* ALL PRODUCTS - RANDOM ORDER */
+function shuffleProducts(products){
+ const mixed=[...products];
+ for(let i=mixed.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [mixed[i],mixed[j]]=[mixed[j],mixed[i]];
+ }
+ return mixed;
+}
+
+let shuffledAllProducts=shuffleProducts([...perfumes,...bodySplashes]);
+
+function allProducts(){
+ return shuffledAllProducts;
+}
+
+function getProduct(id){
+ return [...perfumes,...bodySplashes].find(p=>p.id===id);
+}
+
+/* SCROLL ANIMATION */
+let revealObserver;
+
+function setupReveal(){
+ if(!("IntersectionObserver" in window)){
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
+  return;
+ }
+
+ if(!revealObserver){
+  revealObserver=new IntersectionObserver((entries)=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add("show");
+    }else{
+     entry.target.classList.remove("show");
+    }
+   });
+  },{
+   threshold:.12,
+   rootMargin:"0px 0px -35px 0px"
+  });
+ }
+
+ document.querySelectorAll(".reveal:not([data-observed])").forEach(el=>{
+  el.dataset.observed="true";
+  revealObserver.observe(el);
+ });
+}
+
+function prepareReveal(){
+ document.querySelectorAll(
+  ".hero-content,.hero-bottom,.hero-side,.section-heading,.collection-filter,"+
+  ".banner > div,.about-container > *, .value, footer > *"
+ ).forEach(el=>{
+  el.classList.add("reveal");
+ });
+
+ setupReveal();
+}
+
+/* RENDER PRODUCTS */
+function renderProducts(products,container){
+ const el=document.getElementById(container);
+
+ el.innerHTML=products.map(p=>`
+  <article class="product reveal" onclick="showDetails('${p.id}')">
+   <div class="product-image">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+   </div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>ARVENO</p>
+    <div class="prices">
+     <span class="old-price">${p.oldPrice} EGP</span>
+     <span class="current-price">${p.price} EGP</span>
+    </div>
+    <span class="view">DISCOVER MORE</span>
+   </div>
+  </article>
+ `).join("");
+
+ setupReveal();
+}
+
+/* FILTER */
+function filterCollection(type,button){
+ document.querySelectorAll(".collection-filter button").forEach(btn=>btn.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ const banner=document.getElementById("collectionBanner");
+
+ if(type==="all"){
+  shuffledAllProducts=shuffleProducts([...perfumes,...bodySplashes]);
+  renderProducts(allProducts(),"allProducts");
+  banner.style.display="flex";
+ }else if(type==="perfume"){
+  renderProducts(perfumes,"allProducts");
+  banner.style.display="none";
+ }else if(type==="body"){
+  renderProducts(bodySplashes,"allProducts");
+  banner.style.display="none";
+ }
+
+ document.getElementById("collections").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function selectCategory(type){
+ const buttons=document.querySelectorAll(".collection-filter button");
+ const index=type==="perfume"?1:2;
+ filterCollection(type,buttons[index]);
+}
+
+/* SELECTED PRODUCT AND SIZE */
+let selectedProduct=null;
+let selectedSize=50;
+
+function updateSelectedSize(size){
+ selectedSize=size;
+
+ document.querySelectorAll(".size-option").forEach(btn=>{
+  btn.classList.toggle("active",Number(btn.dataset.size)===size);
+ });
+
+ const p=selectedProduct;
+ if(!p)return;
+
+ const price=getSizePrice(p,size);
+ const oldPrice=getSizeOldPrice(p,size);
+
+ document.getElementById("selectedPrice").textContent=price.toLocaleString("en-US")+" EGP";
+ document.getElementById("selectedOldPrice").textContent=oldPrice.toLocaleString("en-US")+" EGP";
+}
+
+/* PRODUCT DETAILS */
+function showDetails(id){
+ const p=getProduct(id);
+ if(!p)return;
+
+ selectedProduct=p;
+ selectedSize=50;
+
+ document.getElementById("productDetails").innerHTML=`
+  <img class="detail-image" src="${p.image}" alt="${p.name}">
+  <h2 class="detail-title">${p.name}</h2>
+
+  ${p.desc ? `<p class="detail-description">${p.desc}</p>` : ""}
+
+  <div class="size-title">اختار الحجم (ML)</div>
+
+  <div class="size-options">
+   ${SIZES.map(size=>`
+    <button
+     class="size-option ${size===50?'active':''}"
+     data-size="${size}"
+     onclick="updateSelectedSize(${size})"
+    >
+     ${size}
+     <small>ML</small>
+    </button>
+   `).join("")}
+  </div>
+
+  <div class="detail-price">
+   <span class="old-price" id="selectedOldPrice">${p.oldPrice} EGP</span>
+   <span class="current-price" id="selectedPrice">${p.price} EGP</span>
+  </div>
+
+  <button class="add-btn" onclick="addToCart('${p.id}',selectedSize)">
+   ADD TO MY BAG
+  </button>
+ `;
+
+ document.getElementById("cartDrawer").classList.remove("active");
+ document.getElementById("productDrawer").classList.add("active");
+ document.getElementById("overlay").classList.add("active");
+}
+
+/* ADD TO CART */
+function addToCart(id,size){
+ const p=getProduct(id);
+ if(!p)return;
+
+ const existing=cart.find(item=>item.id===id && item.size===size);
+
+ if(existing){
+  existing.quantity++;
+ }else{
+  cart.push({
+   id:id,
+   size:size,
+   quantity:1
+  });
+ }
+
+ saveCart();
+ renderCart();
+ closeDrawers();
+ openCart();
+}
+
+/* QUANTITY */
+function changeQuantity(id,size,amount){
+ const item=cart.find(x=>x.id===id && x.size===size);
+ if(!item)return;
+
+ item.quantity+=amount;
+
+ if(item.quantity<=0){
+  cart=cart.filter(x=>!(x.id===id && x.size===size));
+ }
+
+ saveCart();
+ renderCart();
+}
+
+function removeItem(id,size){
+ cart=cart.filter(x=>!(x.id===id && x.size===size));
+ saveCart();
+ renderCart();
+}
+
+/* CART */
+function renderCart(){
+ const items=document.getElementById("cartItems");
+ const summary=document.getElementById("cartSummary");
+ const count=cart.reduce((s,i)=>s+i.quantity,0);
+
+ document.getElementById("bagCount").textContent=count;
+
+ if(!cart.length){
+  items.innerHTML=`<div class="empty-cart">Your bag is currently empty.</div>`;
+  summary.innerHTML="";
+  return;
+ }
+
+ let total=0;
+
+ items.innerHTML=cart.map(item=>{
+  const p=getProduct(item.id);
+  if(!p)return "";
+
+  const price=getSizePrice(p,item.size);
+  total+=price*item.quantity;
+
+  return `
+   <div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div class="cart-item-info">
+     <h4>${p.name}</h4>
+     <p>${price.toLocaleString("en-US")} EGP</p>
+     <p class="cart-size">SIZE: ${item.size} ML</p>
+     <div class="quantity">
+      <button onclick="changeQuantity('${p.id}',${item.size},-1)">−</button>
+      <span>${item.quantity}</span>
+      <button onclick="changeQuantity('${p.id}',${item.size},1)">+</button>
+     </div>
+    </div>
+    <button class="remove-btn" onclick="removeItem('${p.id}',${item.size})">×</button>
+   </div>
+  `;
+ }).join("");
+
+ summary.innerHTML=`
+  <div class="cart-total">
+   <span>Total</span>
+   <strong>${total.toLocaleString("en-US")} EGP</strong>
+  </div>
+  <button class="checkout-btn" onclick="goToInstructions()">COMPLETE ORDER</button>
+ `;
+}
+
+/* DRAWERS */
+function openCart(){
+ document.getElementById("productDrawer").classList.remove("active");
+ document.getElementById("cartDrawer").classList.add("active");
+ document.getElementById("overlay").classList.add("active");
+}
+
+function closeDrawers(){
+ document.getElementById("productDrawer").classList.remove("active");
+ document.getElementById("cartDrawer").classList.remove("active");
+ document.getElementById("overlay").classList.remove("active");
+}
+
+/* GO TO INSTRUCTIONS PAGE */
+function goToInstructions(){
+ if(!cart.length){
+  alert("Your bag is currently empty.");
+  return;
+ }
+ saveCart();
+ window.location.href="instructions.html";
+}
+
+/* WHATSAPP */
+function contactWhatsApp(){
+ window.open("https://wa.me/"+WHATSAPP_NUMBER,"_blank");
+}
+
+document.getElementById("whatsappLink").addEventListener("click",function(e){
+ e.preventDefault();
+ contactWhatsApp();
+});
+
+/* MOBILE MENU */
+document.querySelectorAll(".nav a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
+
+/* INTRO */
+(function(){
+ const intro=document.getElementById("intro");
+ let opened=false;
+
+ function enter(){
+  if(opened)return;
+  opened=true;
+  if(intro)intro.classList.add("hide");
+ }
+
+ if(intro)intro.addEventListener("click",enter);
+ setTimeout(enter,2500);
+})();
+
+/* INITIALIZE */
+renderProducts(allProducts(),"allProducts");
+renderCart();
+prepareReveal();
+</script>
+
+</body>
+</html>

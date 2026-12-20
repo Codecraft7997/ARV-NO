@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>ARVENO | Terms & Conditions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080807;
+ --surface:#11100e;
+ --gold:#c6a363;
+ --light:#e8d2a5;
+ --white:#f7f4ed;
+ --muted:#aaa194;
+ --line:rgba(198,163,99,.2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Cairo',sans-serif;
+ min-height:100vh;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+.page{
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
+ padding:0 20px 60px;
+}
+
+.page:before{
+ content:"";
+ position:absolute;
+ top:0;
+ right:50%;
+ transform:translateX(50%);
+ width:650px;
+ height:450px;
+ background:radial-gradient(ellipse,rgba(198,163,99,.09),transparent 70%);
+ pointer-events:none;
+}
+
+header{
+ height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ border-bottom:1px solid rgba(255,255,255,.06);
+ position:relative;
+ z-index:2;
+}
+
+.logo img{
+ width:120px;
+ height:65px;
+ object-fit:contain;
+}
+
+.back-link{
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:11px;
+ letter-spacing:2px;
+ direction:ltr;
+ transition:.3s;
+}
+
+.back-link:hover{color:var(--light)}
+
+.main{
+ max-width:850px;
+ margin:75px auto 0;
+ position:relative;
+ z-index:1;
+}
+
+.heading{text-align:center;margin-bottom:48px}
+
+.heading .eyebrow{
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:11px;
+ letter-spacing:6px;
+ direction:ltr;
+ margin-bottom:20px;
+}
+
+.heading h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,7vw,65px);
+ font-weight:400;
+ letter-spacing:3px;
+ direction:ltr;
+}
+
+.heading h1 span{color:var(--gold)}
+
+.heading .arabic-title{
+ color:var(--light);
+ font-size:18px;
+ margin-top:15px;
+}
+
+.heading .description{
+ color:var(--muted);
+ font-size:12px;
+ line-height:2.2;
+ margin-top:12px;
+}
+
+.gold-line{
+ width:75px;
+ height:1px;
+ background:var(--gold);
+ margin:28px auto 0;
+}
+
+.terms-box{
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008));
+ padding:40px;
+ position:relative;
+}
+
+.terms-box:before,
+.terms-box:after{
+ content:"";
+ position:absolute;
+ width:35px;
+ height:35px;
+ border-color:var(--gold);
+ opacity:.65;
+}
+
+.terms-box:before{
+ top:-1px;
+ right:-1px;
+ border-top:1px solid;
+ border-right:1px solid;
+}
+
+.terms-box:after{
+ bottom:-1px;
+ left:-1px;
+ border-bottom:1px solid;
+ border-left:1px solid;
+}
+
+.terms-heading{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ margin-bottom:30px;
+}
+
+.terms-heading .number{
+ font-family:'Playfair Display',serif;
+ color:var(--gold);
+ font-size:32px;
+ direction:ltr;
+}
+
+.terms-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:18px;
+ font-weight:400;
+ letter-spacing:2px;
+ direction:ltr;
+}
+
+.terms-heading p{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
+
+.term{
+ display:flex;
+ gap:18px;
+ padding:22px 0;
+ border-bottom:1px solid rgba(255,255,255,.07);
+ align-items:flex-start;
+}
+
+.term:last-child{border-bottom:0}
+
+.term-number{
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:17px;
+ min-width:25px;
+ direction:ltr;
+ padding-top:2px;
+}
+
+.term-content{flex:1}
+
+.term-content h3{
+ font-size:14px;
+ color:var(--light);
+ font-weight:600;
+ margin-bottom:8px;
+}
+
+.term-content p{
+ color:#aaa49a;
+ font-size:12px;
+ line-height:2.3;
+}
+
+.note{
+ margin-top:30px;
+ padding:20px;
+ border-right:2px solid var(--gold);
+ background:rgba(198,163,99,.055);
+}
+
+.note-title{
+ color:var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:11px;
+ letter-spacing:2px;
+ direction:ltr;
+ margin-bottom:8px;
+}
+
+.note p{
+ color:#b8ad9c;
+ font-size:12px;
+ line-height:2.2;
+}
+
+.agreement{
+ margin-top:35px;
+ padding:25px;
+ border:1px solid var(--line);
+ background:rgba(198,163,99,.035);
+}
+
+.check-row{
+ display:flex;
+ align-items:flex-start;
+ gap:13px;
+ cursor:pointer;
+}
+
+.check-row input{
+ appearance:none;
+ -webkit-appearance:none;
+ width:19px;
+ height:19px;
+ min-width:19px;
+ border:1px solid var(--gold);
+ background:transparent;
+ margin-top:3px;
+ cursor:pointer;
+ position:relative;
+}
+
+.check-row input:checked{
+ background:var(--gold);
+}
+
+.check-row input:checked:after{
+ content:"✓";
+ position:absolute;
+ color:#080807;
+ font-size:14px;
+ font-weight:bold;
+ top:-1px;
+ left:3px;
+}
+
+.check-text{
+ color:#e1d8c9;
+ font-size:12px;
+ line-height:2;
+ direction:ltr;
+ text-align:left;
+ letter-spacing:.5px;
+}
+
+.check-subtext{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:7px;
+ direction:rtl;
+ text-align:right;
+}
+
+.continue-btn{
+ width:100%;
+ margin-top:25px;
+ padding:17px 20px;
+ background:var(--gold);
+ color:#080807;
+ border:1px solid var(--gold);
+ font-family:'Playfair Display',serif;
+ font-size:12px;
+ letter-spacing:3px;
+ direction:ltr;
+ font-weight:600;
+ transition:.3s;
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.continue-btn.enabled{
+ opacity:1;
+ cursor:pointer;
+}
+
+.continue-btn.enabled:hover{
+ background:transparent;
+ color:var(--gold);
+}
+
+.warning{
+ color:#c58e70;
+ font-size:11px;
+ text-align:center;
+ margin-top:13px;
+ min-height:20px;
+}
+
+footer{
+ text-align:center;
+ margin-top:65px;
+ padding-top:25px;
+ border-top:1px solid rgba(255,255,255,.06);
+}
+
+footer p{
+ color:#777;
+ font-size:10px;
+ letter-spacing:2px;
+ direction:ltr;
+}
+
+footer span{color:var(--gold)}
+
+@media(max-width:600px){
+ header{height:72px;padding:0 4%}
+ .logo img{width:95px;height:55px}
+ .back-link{font-size:9px;letter-spacing:1px}
+ .main{margin-top:50px}
+ .heading{margin-bottom:35px}
+ .terms-box{padding:25px 19px}
+ .term{gap:12px;padding:19px 0}
+ .term-content h3{font-size:13px}
+ .term-content p{font-size:11px}
+ .agreement{padding:20px 15px}
+ .check-text{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+ <a class="logo" href="index.html">
+  <img src="logo.png" alt="ARVENO">
+ </a>
+
+ <a class="back-link" href="index.html">← BACK TO STORE</a>
+</header>
+
+<main class="main">
+
+ <section class="heading">
+  <div class="eyebrow">BEFORE YOU CONTINUE</div>
+
+  <h1>TERMS <span>&</span><br>CONDITIONS</h1>
+
+  <div class="arabic-title">شروط وأحكام الطلب</div>
+
+  <p class="description">
+   برجاء قراءة التعليمات التالية بعناية قبل الانتقال إلى إتمام طلبك.
+  </p>
+
+  <div class="gold-line"></div>
+ </section>
+
+ <section class="terms-box">
+
+  <div class="terms-heading">
+   <div class="number">01</div>
+   <div>
+    <h2>ORDER POLICY</h2>
+    <p>سياسة الطلبات</p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">01.</div>
+   <div class="term-content">
+    <h3>مراجعة الطلب</h3>
+    <p>
+     برجاء التأكد من المنتجات والكميات والأسعار الموجودة في سلة المشتريات قبل تأكيد الطلب.
+    </p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">02.</div>
+   <div class="term-content">
+    <h3>تأكيد الطلب</h3>
+    <p>
+     إرسال بيانات الطلب من خلال الموقع لا يعني تأكيده بشكل نهائي، وسيتم التواصل معك لمراجعة التفاصيل والاتفاق على إتمام الطلب.
+    </p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">03.</div>
+   <div class="term-content">
+    <h3>العربون</h3>
+    <p>
+     قيمة العربون وطريقة دفعه يتم الاتفاق عليهما من خلال محادثة الواتساب مع فريق ARVENO، ولا يوجد مبلغ ثابت محدد داخل الموقع.
+    </p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">04.</div>
+   <div class="term-content">
+    <h3>الشحن والتوصيل</h3>
+    <p>
+     تفاصيل الشحن ومصاريف التوصيل والمدة المتوقعة لوصول الطلب يتم توضيحها والاتفاق عليها من خلال محادثة الواتساب.
+    </p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">05.</div>
+   <div class="term-content">
+    <h3>بيانات العميل</h3>
+    <p>
+     برجاء إدخال بيانات التواصل والعنوان بشكل صحيح، حتى نتمكن من التواصل معك ومراجعة تفاصيل الطلب.
+    </p>
+   </div>
+  </div>
+
+  <div class="term">
+   <div class="term-number">06.</div>
+   <div class="term-content">
+    <h3>التواصل عبر الواتساب</h3>
+    <p>
+     بعد إرسال الطلب، يتم التواصل مع العميل عبر الواتساب للاتفاق على التفاصيل النهائية وتأكيد الطلب.
+    </p>
+   </div>
+  </div>
+
+  <div class="note">
+   <div class="note-title">IMPORTANT NOTE</div>
+   <p>
+    فريق ARVENO سيقوم بالتواصل معك لمراجعة طلبك والاتفاق على تفاصيل العربون والشحن والتوصيل قبل تأكيد الطلب النهائي.
+   </p>
+  </div>
+
+ </section>
+
+ <section class="agreement">
+
+  <label class="check-row" for="agree">
+   <input type="checkbox" id="agree">
+   <div>
+    <div class="check-text">
+     I HAVE READ AND AGREE TO THE TERMS & CONDITIONS
+    </div>
+    <div class="check-subtext">
+     أقر بأنني قرأت الشروط والأحكام وأوافق عليها.
+    </div>
+   </div>
+  </label>
+
+  <button class="continue-btn" id="continueBtn" disabled>
+   AGREE & CONTINUE →
+  </button>
+
+  <div class="warning" id="warning"></div>
+
+ </section>
+
+</main>
+
+<footer>
+ <p>ARVENO — THE ART OF YOUR PRESENCE</p>
+ <p style="margin-top:12px">© 2026 ARVENO <span>ALL RIGHTS RESERVED</span></p>
+</footer>
+
+</div>
+
+<script>
+const agree=document.getElementById("agree");
+const continueBtn=document.getElementById("continueBtn");
+const warning=document.getElementById("warning");
+
+agree.addEventListener("change",function(){
+ if(this.checked){
+  continueBtn.disabled=false;
+  continueBtn.classList.add("enabled");
+  warning.textContent="";
+ }else{
+  continueBtn.disabled=true;
+  continueBtn.classList.remove("enabled");
+ }
+});
+
+continueBtn.addEventListener("click",function(){
+
+ if(!agree.checked){
+  warning.textContent="يجب الموافقة على الشروط أولاً.";
+  return;
+ }
+
+ let cart=[];
+
+ try{
+  cart=JSON.parse(localStorage.getItem("arveno_cart_v2"))||[];
+ }catch(e){
+  cart=[];
+ }
+
+ if(!Array.isArray(cart)||cart.length===0){
+  alert("سلة المشتريات فارغة. برجاء اختيار المنتجات أولاً.");
+  window.location.href="index.html";
+  return;
+ }
+
+ localStorage.setItem("arveno_terms_accepted","yes");
+
+ window.location.href="checkout.html";
+
+});
+</script>
+
+</body>
+</html>
