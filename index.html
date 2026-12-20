@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -391,12 +390,10 @@ footer p{color:var(--muted);font-size:11px;margin-top:12px}
 <section class="hero" id="home">
  <div class="hero-content">
   <div class="eyebrow">THE ART OF YOUR PRESENCE</div>
-
   <div class="hero-brand">
    <img class="hero-brand-logo" src="logo.png" alt="ARVENO Logo">
    <h1>AR<span>V</span>ENO</h1>
   </div>
-
   <div class="hero-ar">بصمتك الخاصة.</div>
   <p class="hero-desc">هناك عطورٌ لا تمرّ عابرة، بل تترك في الذاكرة حكايةً لا تُنسى..</p>
  </div>
@@ -513,11 +510,11 @@ footer p{color:var(--muted);font-size:11px;margin-top:12px}
 /* SETTINGS */
 const WHATSAPP_NUMBER = "201011943062";
 
-/* AVAILABLE SIZES */
+/* PERFUME SIZES */
 const SIZES = [50,100,150,200,250];
 
 /* PRODUCTS
-   السعر المكتوب هنا هو سعر حجم 50 ML
+   أسعار العطور المكتوبة هي سعر حجم 50 ML
 */
 const perfumes = [
  {id:"p1",name:"VELOR",desc:"FOR MEN",price:299,oldPrice:350,image:"1.jpg"},
@@ -526,20 +523,41 @@ const perfumes = [
  {id:"p4",name:"AMORA",desc:"FOR WOMEN",price:299,oldPrice:350,image:"4.jpg"}
 ];
 
+/* BODY SPLASH
+   200 ML = 150 EGP
+   250 ML = 180 EGP
+*/
 const bodySplashes = [
- {id:"b1",name:"ELORA",desc:"FOR HER",price:179,oldPrice:200,image:"a1.jpg"},
- {id:"b2",name:"AUREX",desc:"FOR MEN",price:179,oldPrice:200,image:"a2.jpg"},
- {id:"b3",name:"AMORA",desc:"FOR HER",price:179,oldPrice:200,image:"a3.jpg"},
- {id:"b4",name:"VELOR",desc:"FOR MEN",price:179,oldPrice:200,image:"a4.jpg"}
+ {id:"b1",name:"ELORA",desc:"FOR HER",image:"a1.jpg",sizePrices:{200:150,250:180}},
+ {id:"b2",name:"AUREX",desc:"FOR MEN",image:"a2.jpg",sizePrices:{200:150,250:180}},
+ {id:"b3",name:"AMORA",desc:"FOR HER",image:"a3.jpg",sizePrices:{200:150,250:180}},
+ {id:"b4",name:"VELOR",desc:"FOR MEN",image:"a4.jpg",sizePrices:{200:150,250:180}}
 ];
 
 /* PRICE CALCULATION */
+function isBodySplash(product){
+ return Boolean(product && product.sizePrices);
+}
+
+function getProductSizes(product){
+ return isBodySplash(product) ? [200,250] : SIZES;
+}
+
 function getSizePrice(product,size){
+ if(isBodySplash(product)){
+  return product.sizePrices[size] ?? product.sizePrices[200];
+ }
  return product.price*(size/50);
 }
 
 function getSizeOldPrice(product,size){
+ if(isBodySplash(product))return null;
+ if(product.oldPrice==null)return null;
  return product.oldPrice*(size/50);
+}
+
+function formatPrice(price){
+ return Number(price).toLocaleString("en-US")+" EGP";
 }
 
 /* STORAGE */
@@ -620,22 +638,27 @@ function prepareReveal(){
 function renderProducts(products,container){
  const el=document.getElementById(container);
 
- el.innerHTML=products.map(p=>`
-  <article class="product reveal" onclick="showDetails('${p.id}')">
-   <div class="product-image">
-    <img src="${p.image}" alt="${p.name}" loading="lazy">
-   </div>
-   <div class="product-info">
-    <h3>${p.name}</h3>
-    <p>ARVENO</p>
-    <div class="prices">
-     <span class="old-price">${p.oldPrice} EGP</span>
-     <span class="current-price">${p.price} EGP</span>
+ el.innerHTML=products.map(p=>{
+  const displayPrice=isBodySplash(p)?150:p.price;
+  const displayOldPrice=isBodySplash(p)?null:p.oldPrice;
+
+  return `
+   <article class="product reveal" onclick="showDetails('${p.id}')">
+    <div class="product-image">
+     <img src="${p.image}" alt="${p.name}" loading="lazy">
     </div>
-    <span class="view">DISCOVER MORE</span>
-   </div>
-  </article>
- `).join("");
+    <div class="product-info">
+     <h3>${p.name}</h3>
+     <p>ARVENO</p>
+     <div class="prices">
+      ${displayOldPrice!=null?`<span class="old-price">${displayOldPrice} EGP</span>`:""}
+      <span class="current-price">${displayPrice} EGP</span>
+     </div>
+     <span class="view">DISCOVER MORE</span>
+    </div>
+   </article>
+  `;
+ }).join("");
 
  setupReveal();
 }
@@ -673,20 +696,29 @@ let selectedProduct=null;
 let selectedSize=50;
 
 function updateSelectedSize(size){
- selectedSize=size;
+ if(!selectedProduct)return;
+
+ const allowedSizes=getProductSizes(selectedProduct);
+ if(!allowedSizes.includes(Number(size)))return;
+
+ selectedSize=Number(size);
 
  document.querySelectorAll(".size-option").forEach(btn=>{
-  btn.classList.toggle("active",Number(btn.dataset.size)===size);
+  btn.classList.toggle("active",Number(btn.dataset.size)===selectedSize);
  });
 
- const p=selectedProduct;
- if(!p)return;
+ const price=getSizePrice(selectedProduct,selectedSize);
+ const oldPrice=getSizeOldPrice(selectedProduct,selectedSize);
 
- const price=getSizePrice(p,size);
- const oldPrice=getSizeOldPrice(p,size);
+ const priceElement=document.getElementById("selectedPrice");
+ const oldPriceElement=document.getElementById("selectedOldPrice");
 
- document.getElementById("selectedPrice").textContent=price.toLocaleString("en-US")+" EGP";
- document.getElementById("selectedOldPrice").textContent=oldPrice.toLocaleString("en-US")+" EGP";
+ if(priceElement)priceElement.textContent=formatPrice(price);
+
+ if(oldPriceElement){
+  oldPriceElement.textContent=oldPrice==null?"":formatPrice(oldPrice);
+  oldPriceElement.style.display=oldPrice==null?"none":"inline";
+ }
 }
 
 /* PRODUCT DETAILS */
@@ -695,7 +727,12 @@ function showDetails(id){
  if(!p)return;
 
  selectedProduct=p;
- selectedSize=50;
+
+ const sizes=getProductSizes(p);
+ selectedSize=sizes[0];
+
+ const price=getSizePrice(p,selectedSize);
+ const oldPrice=getSizeOldPrice(p,selectedSize);
 
  document.getElementById("productDetails").innerHTML=`
   <img class="detail-image" src="${p.image}" alt="${p.name}">
@@ -705,10 +742,10 @@ function showDetails(id){
 
   <div class="size-title">اختار الحجم (ML)</div>
 
-  <div class="size-options">
-   ${SIZES.map(size=>`
+  <div class="size-options" style="grid-template-columns:repeat(${sizes.length},minmax(0,1fr))">
+   ${sizes.map(size=>`
     <button
-     class="size-option ${size===50?'active':''}"
+     class="size-option ${size===selectedSize?'active':''}"
      data-size="${size}"
      onclick="updateSelectedSize(${size})"
     >
@@ -719,8 +756,10 @@ function showDetails(id){
   </div>
 
   <div class="detail-price">
-   <span class="old-price" id="selectedOldPrice">${p.oldPrice} EGP</span>
-   <span class="current-price" id="selectedPrice">${p.price} EGP</span>
+   <span class="old-price" id="selectedOldPrice" style="${oldPrice==null?'display:none':''}">
+    ${oldPrice==null?"":formatPrice(oldPrice)}
+   </span>
+   <span class="current-price" id="selectedPrice">${formatPrice(price)}</span>
   </div>
 
   <button class="add-btn" onclick="addToCart('${p.id}',selectedSize)">
@@ -738,7 +777,10 @@ function addToCart(id,size){
  const p=getProduct(id);
  if(!p)return;
 
- const existing=cart.find(item=>item.id===id && item.size===size);
+ size=Number(size);
+ if(!getProductSizes(p).includes(size))return;
+
+ const existing=cart.find(item=>item.id===id && Number(item.size)===size);
 
  if(existing){
   existing.quantity++;
@@ -758,13 +800,13 @@ function addToCart(id,size){
 
 /* QUANTITY */
 function changeQuantity(id,size,amount){
- const item=cart.find(x=>x.id===id && x.size===size);
+ const item=cart.find(x=>x.id===id && Number(x.size)===Number(size));
  if(!item)return;
 
  item.quantity+=amount;
 
  if(item.quantity<=0){
-  cart=cart.filter(x=>!(x.id===id && x.size===size));
+  cart=cart.filter(x=>!(x.id===id && Number(x.size)===Number(size)));
  }
 
  saveCart();
@@ -772,7 +814,7 @@ function changeQuantity(id,size,amount){
 }
 
 function removeItem(id,size){
- cart=cart.filter(x=>!(x.id===id && x.size===size));
+ cart=cart.filter(x=>!(x.id===id && Number(x.size)===Number(size)));
  saveCart();
  renderCart();
 }
@@ -797,6 +839,13 @@ function renderCart(){
   const p=getProduct(item.id);
   if(!p)return "";
 
+  const validSizes=getProductSizes(p);
+
+  /* توافق مع أي مقاس قديم محفوظ في السلة */
+  if(!validSizes.includes(Number(item.size))){
+   item.size=validSizes[0];
+  }
+
   const price=getSizePrice(p,item.size);
   total+=price*item.quantity;
 
@@ -805,7 +854,7 @@ function renderCart(){
     <img src="${p.image}" alt="${p.name}">
     <div class="cart-item-info">
      <h4>${p.name}</h4>
-     <p>${price.toLocaleString("en-US")} EGP</p>
+     <p>${formatPrice(price)}</p>
      <p class="cart-size">SIZE: ${item.size} ML</p>
      <div class="quantity">
       <button onclick="changeQuantity('${p.id}',${item.size},-1)">−</button>
@@ -818,10 +867,12 @@ function renderCart(){
   `;
  }).join("");
 
+ saveCart();
+
  summary.innerHTML=`
   <div class="cart-total">
    <span>Total</span>
-   <strong>${total.toLocaleString("en-US")} EGP</strong>
+   <strong>${formatPrice(total)}</strong>
   </div>
   <button class="checkout-btn" onclick="goToInstructions()">COMPLETE ORDER</button>
  `;
